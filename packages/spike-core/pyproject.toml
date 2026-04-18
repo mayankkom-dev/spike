@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spike-core"
+version = "0.1.0"
+description = "Core package for the spike uv workspace"
+readme = "README.md"
+authors = [{ name = "Mayank Kumar", email = "mayankkom.dev@gmail.com" }]
+requires-python = ">=3.14"
+classifiers = [
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3.14",
+	"Typing :: Typed",
+]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spike_core"]

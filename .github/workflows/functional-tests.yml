@@ -1,0 +1,22 @@
+name: PR Functional Tests
+
+on:
+  pull_request:
+
+jobs:
+  functional-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      - name: Sync dependencies
+        run: uv sync --group dev
+
+      - name: Functional tests
+        run: uv run poe test-functional
